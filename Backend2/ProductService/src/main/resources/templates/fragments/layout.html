@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Shared pieces used by every page: the <head> and the top navigation bar -->
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | ShopSphere'">ShopSphere</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/api.js}"></script>
+</head>
+
+<body>
+<nav class="topbar" th:fragment="nav(active)">
+    <a class="brand" th:href="@{/shop}">ShopSphere</a>
+    <a th:href="@{/shop}" th:classappend="${active == 'shop'} ? 'on'">Shop</a>
+    <span class="spacer"></span>
+
+    <!-- Admin links are shown only on the admin pages, never on the customer shop page -->
+    <th:block th:if="${active != 'shop'}">
+        <span class="muted-light">Admin:</span>
+        <a th:href="@{/admin/categories}" th:classappend="${active == 'categories'} ? 'on'">Categories</a>
+        <a th:href="@{/admin/products}" th:classappend="${active == 'products'} ? 'on'">Products</a>
+    </th:block>
+</nav>
+</body>
+</html>

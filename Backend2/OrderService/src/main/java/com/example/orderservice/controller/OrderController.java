@@ -37,13 +37,13 @@ public class OrderController {
         return userId == null ? service.allOrders() : service.historyOfOrder(userId);
     }
     // PUT /orders/5/status  body: {"status":"CONFIRMED"}
-    @PutMapping("/{id}/status")
+    @PutMapping("/updateOrderStatusById/{id}")
     public OrderResponse updateStatusOfOrder(@PathVariable Long id,
                                                @Valid @RequestBody UpdateStatusRequest request) {
         return service.updateStatusOfOrder(id, request.status());
     }
     // POST /orders/5/cancel : only from PLACED or CONFIRMED
-    @PostMapping("/{id}/cancel")
+    @PostMapping("/cancelOrderById/{id}")
     public OrderResponse cancel(@PathVariable Long id) {
         return service.cancel(id);
     }

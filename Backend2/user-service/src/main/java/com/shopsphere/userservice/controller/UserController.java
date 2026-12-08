@@ -10,9 +10,6 @@ import com.shopsphere.userservice.service.UserService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,13 +20,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Everything here needs a token. Some endpoints also need an admin role. */
+/** No authentication: the user id comes from the URL. */
 @RestController
-@RequestMapping("/v1")
+@RequestMapping("/users")
 public class UserController {
-
-    private static final String ADMIN = "hasAnyRole('ADMIN','SUPER_ADMIN')";
-    private static final String SUPER_ADMIN = "hasRole('SUPER_ADMIN')";
 
     private final UserService service;
 
@@ -37,69 +31,42 @@ public class UserController {
         this.service = service;
     }
 
-    // ---------- my own account (any logged-in user) ----------
-
-    // GET /users/me
-    @GetMapping("/getUser")
-    public UserResponse me(@AuthenticationPrincipal Jwt jwt) {
-        return service.me(userId(jwt));
-    }
-
-    // PUT /users/me   body: {"name":"Asha K","phone":"9876543210"}
-    @PutMapping("/updateUserDetails")
-    public UserResponse updateMe(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody UpdateProfileRequest request) {
-        return service.updateMe(userId(jwt), request);
-    }
-
-    // PUT /users/me/password   body: {"currentPassword":"secret123","newPassword":"newsecret456"}
-    @PutMapping("/UpdatePassword")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void changePassword(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody ChangePasswordRequest request) {
-        service.changePassword(userId(jwt), request);
-    }
-
-    // ---------- super admin only ----------
-
     // POST /users/admins   body: same as register. Creates an ADMIN.
-    @PostMapping("/createAdmins")
+    @PostMapping("/admins")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize(SUPER_ADMIN)
     public UserResponse createAdmin(@Valid @RequestBody CreateUserRequest request) {
         return service.createAdmin(request);
     }
 
-    // ---------- admin screens ----------
-
-    // GET /users              all users
-    // GET /users?role=ADMIN   only one role (CUSTOMER, ADMIN or SUPER_ADMIN)
-    @GetMapping("/getUserDetails")
-    @PreAuthorize(ADMIN)
+    // GET /users           all users
+    // GET /users?role=ADMIN   only one role
+    @GetMapping
     public List<UserResponse> list(@RequestParam(required = false) Role role) {
         return service.list(role);
     }
 
     // GET /users/5
-    @GetMapping("/getUserDetailsById/{id}")
-    @PreAuthorize(ADMIN)
+    @GetMapping("/{id}")
     public UserResponse get(@PathVariable Long id) {
-        return service.get(id);
+        return service.myProfile(id);
     }
 
-    // PUT /users/5/status   body: {"active":false}   blocks or unblocks (rules are in UserService.setActive)
-    @PutMapping("/updateUserStatus/{id}")
-    @PreAuthorize(ADMIN)
-    public UserResponse setStatus(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
-                                  @Valid @RequestBody StatusRequest request) {
-        return service.setActive(userId(jwt), role(jwt), id, request.active());
+    // PUT /users/5   body: {"name":"Asha K","phone":"9876543210"}
+    @PutMapping("/{id}")
+    public UserResponse update(@PathVariable Long id, @Valid @RequestBody UpdateProfileRequest request) {
+        return service.updateMyProfile(id, request);
     }
 
-    // ---------- who is calling? read from the verified token ----------
-
-    private Long userId(Jwt jwt) {
-        return Long.valueOf(jwt.getSubject());
+    // PUT /users/5/password   body: {"currentPassword":"...","newPassword":"..."}
+    @PutMapping("/{id}/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void changePassword(@PathVariable Long id, @Valid @RequestBody ChangePasswordRequest request) {
+        service.changePassword(id, request);
     }
 
-    private Role role(Jwt jwt) {
-        return Role.valueOf(jwt.getClaimAsString("role"));
+    // PUT /users/5/status   body: {"active":false}
+    @PutMapping("/{id}/status")
+    public UserResponse setStatus(@PathVariable Long id, @Valid @RequestBody StatusRequest request) {
+        return service.setActive(id, request.active());
     }
 }

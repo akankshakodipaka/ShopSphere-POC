@@ -38,7 +38,9 @@ public class ApiExceptionHandler {
     // two requests used the same unique name at the same moment: 409
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Map<String, Object>> clash(DataIntegrityViolationException e) {
+       // e.printStackTrace();   // temporary: shows the real database error in the IntelliJ console
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(Map.of("error", "That name already exists or the data conflicts, please check and retry"));
     }
+    // temporary: shows the real database error in the IntelliJ console
 }

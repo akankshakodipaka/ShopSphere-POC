@@ -65,11 +65,11 @@ public class UserService {
     // ---------- my own account ----------
 
     @Transactional(readOnly = true)
-    public UserResponse me(Long userId) {
+    public UserResponse myProfile(Long userId) {
         return toResponse(find(userId));
     }
 
-    public UserResponse updateMe(Long userId, UpdateProfileRequest request) {
+    public UserResponse updateMyProfile(Long userId, UpdateProfileRequest request) {
         User user = find(userId);
         user.setName(request.name().trim());
         user.setPhone(request.phone());
@@ -111,16 +111,11 @@ public class UserService {
      *  - an ADMIN can only be changed by the SUPER_ADMIN
      *  - customers can be changed by any admin
      */
-    public UserResponse setActive(Long actorId, Role actorRole, Long targetId, boolean active) {
+    /** Block or unblock a user. The SUPER_ADMIN can never be blocked. */
+    public UserResponse setActive(Long targetId, boolean active) {
         User target = find(targetId);
         if (target.getRole() == Role.SUPER_ADMIN) {
             throw new UserException(HttpStatus.FORBIDDEN, "The super admin cannot be blocked");
-        }
-        if (target.getId().equals(actorId)) {
-            throw new UserException(HttpStatus.FORBIDDEN, "You cannot change your own status");
-        }
-        if (target.getRole() == Role.ADMIN && actorRole != Role.SUPER_ADMIN) {
-            throw new UserException(HttpStatus.FORBIDDEN, "Only the super admin can change an admin");
         }
         target.setActive(active);
         return toResponse(users.save(target));

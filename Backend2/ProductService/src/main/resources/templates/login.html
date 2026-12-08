@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav('login')}"></div>
+
+<div class="content wide">
+    <form id="loginForm" class="card narrow">
+        <h2>Login</h2>
+        <div id="msg"></div>
+        <label>Email <input id="email" type="email" required maxlength="150" autocomplete="username"></label>
+        <label>Password <input id="password" type="password" required autocomplete="current-password"></label>
+        <button type="submit">Login</button>
+        <p class="muted">New here? <a th:href="@{/register}">Create an account</a></p>
+    </form>
+</div>
+
+<script th:src="@{/js/login.js}"></script>
+</body>
+</html>

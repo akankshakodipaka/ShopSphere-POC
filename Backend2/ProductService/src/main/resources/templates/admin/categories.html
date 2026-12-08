@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categories')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav('categories')}"></div>
+
+<div class="content wide">
+    <h2>Categories and sub-categories</h2>
+    <div id="msg"></div>
+
+    <div class="two">
+        <!-- Category form (create / edit) -->
+        <form id="catForm" class="card">
+            <h3 id="catTitle">New category</h3>
+            <input type="hidden" id="catId">
+            <label>Name <input id="catName" required maxlength="100"></label>
+            <label>Description <textarea id="catDesc" rows="2" maxlength="500"></textarea></label>
+            <div class="row">
+                <button type="submit">Save category</button>
+                <button type="button" id="catReset" class="outline">Cancel</button>
+            </div>
+        </form>
+
+        <!-- Sub-category form (create / edit) -->
+        <form id="subForm" class="card">
+            <h3 id="subTitle">New sub-category</h3>
+            <input type="hidden" id="subId">
+            <label>Category <select id="subCategory" required></select></label>
+            <label>Name <input id="subName" required maxlength="100"></label>
+            <label>Description <textarea id="subDesc" rows="2" maxlength="500"></textarea></label>
+            <div class="row">
+                <button type="submit">Save sub-category</button>
+                <button type="button" id="subReset" class="outline">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <h3>Categories</h3>
+    <table>
+        <thead><tr><th>Name</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="catRows"></tbody>
+    </table>
+
+    <h3>Sub-categories</h3>
+    <table>
+        <thead><tr><th>Name</th><th>Category</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="subRows"></tbody>
+    </table>
+</div>
+
+<script th:src="@{/js/admin-categories.js}"></script>
+</body>
+</html>

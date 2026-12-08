@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage products')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav('products')}"></div>
+
+<div class="content wide">
+    <h2>Manage products</h2>
+    <div id="msg"></div>
+
+    <!-- Product form (create / edit) -->
+    <form id="prodForm" class="card">
+        <h3 id="formTitle">New product</h3>
+        <input type="hidden" id="pId">
+        <div class="two">
+            <label>Category <select id="pCategory" required></select></label>
+            <label>Sub-category <select id="pSub" required></select></label>
+        </div>
+        <label>Name <input id="pName" required maxlength="150"></label>
+        <label>Description <textarea id="pDesc" rows="2" maxlength="1000"></textarea></label>
+        <div class="two">
+            <label>Price <input id="pPrice" type="number" min="0.01" step="0.01" required></label>
+            <label>Stock <input id="pStock" type="number" min="0" step="1" required></label>
+        </div>
+
+        <!-- Picture: chosen from the computer, saved in the database -->
+        <label>Product image
+            <input id="pFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+        </label>
+        <input type="hidden" id="pImage">   <!-- address of the saved picture; filled when editing -->
+        <div id="pPreview" class="img preview">No image</div>
+        <p class="muted">PNG, JPG, WEBP or GIF, up to 2 MB. It is saved in the database.</p>
+
+        <div class="row">
+            <button type="submit">Save product</button>
+            <button type="button" id="pReset" class="outline">Cancel</button>
+        </div>
+    </form>
+
+    <h3>All products</h3>
+    <table>
+        <thead>
+        <tr><th>Image</th><th>ID</th><th>Name</th><th>Category / Sub-category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+    </table>
+</div>
+
+<script th:src="@{/js/admin-products.js}"></script>
+</body>
+</html>

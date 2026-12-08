@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Shop')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav('shop')}"></div>
+
+<div class="layout">
+    <!-- Filters (left) -->
+    <aside class="card filters">
+        <h3>Search</h3>
+        <label>Name <input id="fName" placeholder="e.g. phone"></label>
+        <label>Category <select id="fCategory"><option value="">All categories</option></select></label>
+        <label>Sub-category <select id="fSub"><option value="">All sub-categories</option></select></label>
+        <div class="row">
+            <label class="grow">Min price <input id="fMin" type="number" min="0" step="0.01"></label>
+            <label class="grow">Max price <input id="fMax" type="number" min="0" step="0.01"></label>
+        </div>
+        <button id="btnSearch">Search</button>
+        <button id="btnClear" class="outline">Clear</button>
+    </aside>
+
+    <!-- Results (right) -->
+    <main class="content">
+        <h2>Products <span id="count" class="muted"></span></h2>
+        <div id="msg"></div>
+        <div id="grid" class="grid"></div>
+    </main>
+</div>
+
+<!-- Product details pop-up -->
+<dialog id="dlg" class="dialog">
+    <div id="dlgBody"></div>
+    <div class="row end"><button class="outline" id="dlgClose">Close</button></div>
+</dialog>
+
+<script th:src="@{/js/shop.js}"></script>
+</body>
+</html>

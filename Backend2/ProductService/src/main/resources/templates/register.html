@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav('register')}"></div>
+
+<div class="content wide">
+    <form id="regForm" class="card narrow">
+        <h2>Create account</h2>
+        <div id="msg"></div>
+        <label>Name <input id="name" required maxlength="100"></label>
+        <label>Email <input id="email" type="email" required maxlength="150" autocomplete="username"></label>
+        <label>Phone (optional) <input id="phone" maxlength="20" placeholder="9876543210"></label>
+        <label>Password <input id="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+        <label>Confirm password <input id="confirm" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+        <p class="muted">At least 8 characters.</p>
+        <button type="submit">Register</button>
+        <p class="muted">Already have an account? <a th:href="@{/login}">Login</a></p>
+    </form>
+</div>
+
+<script th:src="@{/js/register.js}"></script>
+</body>
+</html>
